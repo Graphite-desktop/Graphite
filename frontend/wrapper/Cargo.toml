@@ -1,0 +1,46 @@
+[package]
+name = "graphite-wasm-wrapper"
+version.workspace = true
+license.workspace = true
+authors.workspace = true
+edition.workspace = true
+repository.workspace = true
+homepage.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+readme = "./README.md"
+
+[features]
+default = ["web"]
+web = ["editor/wasm"]
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+# Local dependencies
+editor = { path = "../../editor", package = "graphite-editor" }
+graphite-proc-macros = { workspace = true }
+graphene-std = { workspace = true }
+
+# Workspace dependencies
+graph-craft = { workspace = true }
+log = { workspace = true }
+serde = { workspace = true }
+wasm-bindgen = { workspace = true }
+serde-wasm-bindgen = { workspace = true }
+js-sys = { workspace = true }
+wasm-bindgen-futures = { workspace = true }
+wgpu = { workspace = true }
+web-sys = { workspace = true, features = ["Blob", "BlobPropertyBag", "ClipboardItem", "DataTransfer", "DataTransferItem", "DataTransferItemList", "File", "IdleDeadline", "Location", "PermissionState", "PermissionStatus", "Permissions"] }
+serde_json = { workspace = true }
+spin = { workspace = true }
+tsify = { workspace = true }
+
+[lints.rust]
+unexpected_cfgs = { level = "warn", check-cfg = [
+	'cfg(wasm_bindgen_unstable_test_coverage)',
+] }
+
+[package.metadata.cargo-shear]
+ignored = ["wgpu"]
